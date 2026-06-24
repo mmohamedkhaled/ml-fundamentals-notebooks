@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ML Notebooks: Hands-on Machine Learning Fundamentals"
+abstract: >-
+  A collection of self-contained Jupyter notebooks covering the core
+  machine-learning workflow — from NumPy/Matplotlib fundamentals through
+  linear regression, decision trees, K-Nearest Neighbors, and feed-forward
+  neural networks.
+authors:
+  - given-names: "Mohamed"
+    family-names: "Khaled"
+    alias: mmohamedkhaled
+keywords:
+  - machine-learning
+  - deep-learning
+  - jupyter
+  - scikit-learn
+  - tensorflow
+  - tutorial
+  - education
+license: MIT
+repository-code: "https://github.com/mmohamedkhaled/ml-fundamentals-notebooks"
+type: software
+version: "1.0.0"
+date-released: "2026-06-24"
+preferred-citation:
+  type: software
+  title: "ML Notebooks: Hands-on Machine Learning Fundamentals"
+  authors:
+    - given-names: "Mohamed"
+      family-names: "Khaled"
+      alias: mmohamedkhaled
+  year: 2026

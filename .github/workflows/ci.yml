@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate notebooks & repo hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install notebook tooling
+        run: pip install --upgrade nbformat nbconvert
+
+      - name: Validate all notebooks (nbformat)
+        run: |
+          python - <<'PY'
+          import glob, sys
+          import nbformat
+          bad = 0
+          for path in sorted(glob.glob("*.ipynb")):
+              try:
+                  nb = nbformat.read(path, as_version=4)
+                  nbformat.validate(nb)
+                  print(f"OK   {path}")
+              except Exception as e:
+                  bad += 1
+                  print(f"FAIL {path}: {e}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Block tracked files larger than GitHub's 100 MB limit
+        run: |
+          python - <<'PY'
+          import os, sys
+          LIMIT = 100 * 1024 * 1024
+          big = []
+          for root, _, files in os.walk("."):
+              if ".git" in root.split(os.sep):
+                  continue
+              for f in files:
+                  p = os.path.join(root, f)
+                  try:
+                      s = os.path.getsize(p)
+                  except OSError:
+                      continue
+                  if s > LIMIT:
+                      big.append(f"{p}: {s/1024/1024:.1f} MB")
+          if big:
+              print("Files exceeding GitHub's 100 MB limit:")
+              for b in big:
+                  print("  " + b)
+              sys.exit(1)
+          print("No oversized files.")
+          PY
+
+      - name: Ensure data files are gitignored
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          required = ["houses_Madrid.csv", "census-income.data", "census-income.test"]
+          ignored = subprocess.check_output(
+              ["git", "check-ignore", *required], text=True
+          ).split()
+          missing = [r for r in required if r not in ignored]
+          if missing:
+              print("Not gitignored:", missing)
+              sys.exit(1)
+          print("Data files are correctly gitignored.")
+          PY
+
+  smoke:
+    name: Smoke-run offline notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies (offline-safe subset)
+        run: |
+          pip install --upgrade pip
+          pip install numpy pandas matplotlib seaborn scipy scikit-learn jupyter nbconvert
+
+      - name: Execute notebooks that need no credentials
+        run: |
+          # 01: numpy/matplotlib fundamentals  | 04: sklearn digits (built-in)
+          for nb in 01_python_numpy_matplotlib.ipynb 04_knn_digits.ipynb; do
+            echo "::group::Executing $nb"
+            jupyter nbconvert --to notebook --execute --inplace \
+              --ExecutePreprocessor.timeout=300 "$nb"
+            echo "::endgroup::"
+          done
