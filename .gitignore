@@ -47,6 +47,15 @@ census-income.test
 data/
 datasets/
 
+# ---- Trained model artifacts (regenerable; do not commit) ----
+*.keras
+*.h5
+*.pb
+*.tflite
+saved_model/
+*.sav
+*.pkl
+
 # ---- OS files ----
 .DS_Store
 .DS_Store?
