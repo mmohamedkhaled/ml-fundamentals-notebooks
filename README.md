@@ -74,6 +74,13 @@ once); they are cached locally thereafter.
 > are separate from this project's MIT license. Please review each source's terms before
 > redistributing.
 
+## Contributing
+
+Contributions are welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup,
+the lint/validation checks CI runs (`ruff`, `nbformat`, smoke-runs), and the
+pull-request checklist. In short: notebooks must run top-to-bottom, their
+outputs must be stripped, and no datasets/secrets should be committed.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

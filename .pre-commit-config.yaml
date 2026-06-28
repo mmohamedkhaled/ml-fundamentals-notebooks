@@ -1,0 +1,15 @@
+# Local quality gates. Install once with:  pre-commit install
+# Run manually on all files with:  pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.18
+    hooks:
+      - id: ruff
+        args: [--fix]
+
+  # Strip notebook outputs / metadata so diffs stay clean and no large
+  # embedded outputs sneak into commits.
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.7.1
+    hooks:
+      - id: nbstripout

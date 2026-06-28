@@ -1,0 +1,8 @@
+# Development / CI tooling — NOT required to run the notebooks.
+# Install with:  pip install -r requirements-dev.txt
+# (Notebook runtime deps live in requirements.txt.)
+
+ruff
+pre-commit
+nbformat
+nbconvert

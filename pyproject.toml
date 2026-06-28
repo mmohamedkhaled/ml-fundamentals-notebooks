@@ -1,0 +1,26 @@
+# Repository tooling configuration.
+# This project is a collection of Jupyter notebooks, so the config is tuned to
+# catch real bugs (pyflakes, bugbear, pyupgrade) while ignoring style rules that
+# conflict with notebook authoring (line length, mid-cell imports, re-imports).
+
+[tool.ruff]
+line-length = 120
+# Lint Jupyter notebooks in addition to .py files.
+extend-include = ["*.ipynb"]
+exclude = [".venv", "venv", "__pycache__", ".ipynb_checkpoints"]
+
+[tool.ruff.lint]
+# Bug-focused selection.
+select = ["F", "B", "UP", "E"]
+ignore = [
+    "E501",  # line too long  (notebook prose + code, not worth enforcing)
+    "E402",  # module-level import not at top  (notebooks import anywhere)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks legitimately re-import names across cells.
+"*.ipynb" = ["F811"]
+
+[tool.ruff.format]
+# Don't auto-format notebooks by default; keep diffs minimal.
+exclude = ["*.ipynb"]
