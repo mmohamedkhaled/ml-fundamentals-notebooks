@@ -1,9 +1,13 @@
-numpy
-pandas
-matplotlib
-seaborn
-scipy
-scikit-learn
-tensorflow
-jupyter
-kagglehub
+# Runtime dependencies for the notebooks (Python 3.12 or newer).
+# Versions are pinned to the ones the notebooks were last run and checked with.
+# constraints.txt additionally pins every indirect dependency for exact reproducibility.
+numpy==2.5.0
+pandas==3.0.3
+matplotlib==3.11.0
+seaborn==0.13.2
+scipy==1.18.0
+scikit-learn==1.9.0
+tensorflow==2.21.0
+keras==3.16.0  # pinned on its own: it changes the neural network results
+jupyter==1.1.1
+ipykernel==7.4.0

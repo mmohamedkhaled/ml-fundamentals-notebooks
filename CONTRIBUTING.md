@@ -9,11 +9,11 @@ quality checks CI enforces on every pull request.
 git clone https://github.com/mmohamedkhaled/ml-fundamentals-notebooks.git
 cd ml-fundamentals-notebooks
 
-python -m venv .venv
+python3.12 -m venv .venv                   # or simply: make install
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-pip install -r requirements.txt            # notebook runtime deps
-pip install -r requirements-dev.txt        # lint / CI tooling (ruff, nbconvert, ...)
+pip install -r requirements.txt -c constraints.txt       # notebook runtime deps (exact versions)
+pip install -r requirements-dev.txt -c constraints.txt   # lint / CI tooling (ruff, nbconvert, ...)
 pre-commit install                         # optional: run checks on every commit
 ```
 
@@ -24,7 +24,7 @@ Each notebook is self-contained. Most fetch their own data on first run:
 | Notebook | Dataset | Needs |
 |----------|---------|-------|
 | 01 | — (generated data) | nothing |
-| 02 | Madrid real-estate | Kaggle credentials (see [README → Datasets](README.md#datasets)) |
+| 02 | California housing (scikit-learn) | internet (auto-download, no account) |
 | 03 | Census-Income (KDD) | internet (auto-download from UCI) |
 | 04 | scikit-learn `digits` | nothing |
 | 05–07 | Keras `mnist` | internet (auto-download) |
@@ -35,27 +35,11 @@ jupyter notebook
 
 ## 3. Quality checks (what CI runs)
 
-Run these locally before pushing — they mirror `.github/workflows/ci.yml`:
+Run these locally before pushing. They mirror `.github/workflows/ci.yml`:
 
 ```bash
-# Lint notebooks + repo (bug-focused: pyflakes, bugbear, pyupgrade).
-ruff check .
-
-# Validate every notebook is well-formed nbformat JSON.
-python - <<'PY'
-import glob, nbformat, sys
-bad = 0
-for p in sorted(glob.glob("*.ipynb")):
-    try:
-        nbformat.validate(nbformat.read(p, as_version=4))
-    except Exception as e:
-        bad += 1; print("FAIL", p, e)
-sys.exit(bad)
-PY
-
-# Smoke-run the credential-free notebooks top-to-bottom.
-jupyter nbconvert --to notebook --execute --inplace \
-  --ExecutePreprocessor.timeout=300 01_python_numpy_matplotlib.ipynb 04_knn_digits.ipynb
+make check   # ruff + validate every notebook (well formed, no saved outputs)
+make smoke   # execute notebooks 01 and 04 (no downloads needed)
 ```
 
 Notes on the lint policy (see [`pyproject.toml`](pyproject.toml)):
@@ -71,9 +55,9 @@ Notes on the lint policy (see [`pyproject.toml`](pyproject.toml)):
 
 - **Notebook outputs must be stripped.** `nbstripout` (via pre-commit) handles
   this automatically; manually you can run `nbstripout <notebook>.ipynb`.
-- **Never commit** datasets (`houses_Madrid.csv`, `census-income.*`) or trained
+- **Never commit** datasets (`census-income.*`) or trained
   model artifacts (`*.keras`, `*.h5`). They are gitignored — see `.gitignore`.
-- **Never commit** Kaggle credentials (`kaggle.json`) or any secrets.
+- **Never commit** credentials or any other secrets.
 
 ## 5. Pull request checklist
 

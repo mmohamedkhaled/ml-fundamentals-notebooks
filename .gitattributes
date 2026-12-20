@@ -37,3 +37,6 @@
 # Strip notebook outputs automatically on commit (nbstripout git filter)
 *.ipynb filter=nbstripout
 *.ipynb diff=ipynb
+
+# results/ holds executed notebooks on purpose: keep their outputs.
+results/*.ipynb -filter

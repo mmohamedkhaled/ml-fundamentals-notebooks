@@ -13,3 +13,4 @@ repos:
     rev: 0.7.1
     hooks:
       - id: nbstripout
+        exclude: ^results/  # executed notebooks keep their outputs

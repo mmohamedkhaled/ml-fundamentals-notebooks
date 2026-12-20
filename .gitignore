@@ -39,7 +39,6 @@ profile_default/
 ipython_config.py
 
 # ---- Datasets (auto-downloaded / large files; do not commit) ----
-houses_Madrid.csv
 census-income.data
 census-income.test
 *.data

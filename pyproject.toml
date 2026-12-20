@@ -7,7 +7,7 @@
 line-length = 120
 # Lint Jupyter notebooks in addition to .py files.
 extend-include = ["*.ipynb"]
-exclude = [".venv", "venv", "__pycache__", ".ipynb_checkpoints"]
+exclude = [".venv", "venv", "__pycache__", ".ipynb_checkpoints", "results"]  # results/ = executed copies
 
 [tool.ruff.lint]
 # Bug-focused selection.
