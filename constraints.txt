@@ -97,7 +97,7 @@ parso==0.8.8
 pexpect==4.9.0
 pillow==13.0.0
 platformdirs==4.16.0
-pre_commit==4.6.0
+pre_commit==4.7.0
 prometheus_client==0.27.0
 prompt_toolkit==3.0.53
 protobuf==7.37.1
